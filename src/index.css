@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+/* ... (Your :root variables and .glow-text definitions) ... */
+
+:root {
+  --main-text-color: #fff;
+  
+  --shadow-width-1: .1875rem;
+  --shadow-width-2: .3125rem;
+  --shadow-width-3: .25475rem;
+  --shadow-width-4: .4245rem;
+  --shadow-width-5: 1.25rem;
+
+  --shadow-color-1: rgba(153, 255, 136, .7);
+  --shadow-color-2: #9be78d;
+  --shadow-color-3: #2be40b;
+  --shadow-color-4: rgba(153, 255, 136, .5);
+  --shadow-color-5: rgba(49, 147, 32, 0.8);
+  --shadow-color-6: #1E1E1E;
+}
+
+.glow-text {
+  text-shadow:
+    0 0 7px var(--shadow-color-1),
+    0 0 6px var(--shadow-color-2),
+    0 0 0px var(--shadow-color-4);
+}
+
+/* serif font utility for large display headings */
+.font-cinzel { font-family: 'Cinzel', Georgia, serif; } 
+
+/* ilroy / system-sans utility — use 'Ilroy' if available, fall back to system fonts */
+.font-ilroy { font-family: 'Ilroy', Helvetica, Arial, sans-serif; }
+
+/* stronger glow variant for large display text */
+.glow-strong {
+  text-shadow:
+    0 1px 20px var(--shadow-color-4),
+    0 0 10px var(--shadow-color-2),
+    0 0 0px var(--shadow-color-5);
+}
+
+/* subtle dark outline utility (uses shadow-color-6) */
+.text-outline-dark {
+  text-shadow: 0 2px 0 var(--shadow-color-6);
+}
+
+/* apply main colors and font-smoothing globally */
+html, body {
+  /* ADD THESE TWO LINES: */
+  margin: 0; 
+  padding: 0;
+  /* ------------------- */
+  color: var(--main-text-color);
+  background-color: var(--main-background-color);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-family: 'Ilroy', Helvetica, Arial, sans-serif;
+}
+
+/* helper utilities that use shadow widths (available for manual use) */
+.text-shadow-w-1 { text-shadow: 0 var(--shadow-width-1) var(--shadow-color-4); }
+.text-shadow-w-2 { text-shadow: 0 var(--shadow-width-2) var(--shadow-color-4); }
+.text-shadow-w-3 { text-shadow: 0 var(--shadow-width-3) var(--shadow-color-4); }
+.text-shadow-w-4 { text-shadow: 0 var(--shadow-width-4) var(--shadow-color-4); }
+.text-shadow-w-5 { text-shadow: 0 var(--shadow-width-5) var(--shadow-color-4); }
